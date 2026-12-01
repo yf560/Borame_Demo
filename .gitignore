@@ -40,3 +40,25 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Nested Ubuntu application and local runtime state
+**/node_modules/
+**/.next/
+**/.vinext/
+**/dist/
+**/.wrangler/
+**/coverage/
+**/data/
+**/backups/
+*.tsbuildinfo
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.tgz
+*.tar.gz
+*.key
+.dev.vars*
+!**/.dev.vars.example
+!**/.env.example
+**/next-env.d.ts

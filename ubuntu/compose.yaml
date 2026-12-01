@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      APP_ORIGIN: https://${BORAMAE_DOMAIN:?Set BORAMAE_DOMAIN in .env}
+      BORAMAE_LOGIN_USERNAME: ${BORAMAE_LOGIN_USERNAME:?Set login username}
+      BORAMAE_LOGIN_PASSWORD: ${BORAMAE_LOGIN_PASSWORD:?Set login password}
+      BORAMAE_SESSION_SECRET: ${BORAMAE_SESSION_SECRET:?Set session secret}
+    volumes:
+      - data:/app/data
+      - backups:/app/backups
+    ports:
+      - "127.0.0.1:3000:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      BORAMAE_DOMAIN: ${BORAMAE_DOMAIN:?Set BORAMAE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  data:
+  backups:
+  caddy_data:
+  caddy_config:
