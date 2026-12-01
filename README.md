@@ -200,6 +200,16 @@ Borame_Demo/
 
 [데이터 모델](docs/database-schema.md) · [구조와 데이터 흐름](docs/architecture.md)
 
+### 로컬 DB 생성
+
+```sh
+cd ubuntu
+npm run db:local
+npm run db:status
+```
+
+고객사 1개·사용자 2명·로봇 4대·부품 25개·정비 4건·주행 8건의 로컬 예시 DB를 생성합니다. 기존 데이터는 덮어쓰지 않습니다. [로컬 DB 안내](docs/local-database.md)를 참고하세요. 실제 DB 파일과 백업은 Git에 올리지 않으며, 웹 화면의 DB 연결은 후속 작업입니다.
+
 ## 데이터와 구현 범위
 
 | 구분 | 현재 상태 |
